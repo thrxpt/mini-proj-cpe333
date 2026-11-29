@@ -50,7 +50,7 @@ A kernel module that registers a new file system with Linux VFS and keeps all da
 cd mini-project-2/src && make
 cd .. && sudo bash tests/test_miniramfs.sh   # TC-01..TC-07 + EDGE-1..10
 sudo bash tests/leak_test.sh                 # 50 rounds mount/umount, compares slabinfo
-sudo bash tests/demo.sh                      # ~2 min demo for the video
+sudo bash tests/demo.sh                      # demo for the video (MANUAL=1: Enter per command)
 ```
 
 | Test | Result |

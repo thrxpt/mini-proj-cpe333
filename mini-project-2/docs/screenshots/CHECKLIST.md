@@ -51,10 +51,10 @@ Reference logs (text, for the report/appendix): `tests/test_result.log`, `docs/s
 
 | # | Command | What must be visible in the image | Done |
 |:--|:--|:--|:--:|
-| S4-14 | demo.sh step [5]–[6] | `echo ... >`, `>>`, then `cat` shows `CPE333 OS` / `Line 2` | [ ] |
+| S4-14 | demo.sh step [5]–[6] | `echo ... >`, `>>`, `ls -l` (17 bytes), then `cat` shows `CPE333 OS` / `Line 2` | [ ] |
 | S4-15 | demo.sh step [7] | `ls -la /mnt/test/docs` shows `.` `..` `empty.txt` (0) `note.txt` (17) `sub` | [ ] |
-| S4-16 | demo.sh step [8] | `head: error writing ... File too large` and the file is exactly `1048576` bytes (no crash) | [ ] |
-| S4-17 | demo.sh step [9] | after `umount`, `ls /mnt/test` is empty (data lived only in RAM) | [ ] |
+| S4-16 | `LIMIT=1` demo.sh step [8] | `head: error writing ... File too large` and the file is exactly `1048576` bytes (no crash) | [ ] |
+| S4-17 | demo.sh step [8] (step [9] with `LIMIT=1`) | after `umount`, `ls /mnt/test` is empty (data lived only in RAM) | [ ] |
 
 ## เจแปน: QA (cross-check theory ↔ results)
 
@@ -74,4 +74,4 @@ Reference logs (text, for the report/appendix): `tests/test_result.log`, `docs/s
 | Memory leak, 50 rounds × 300 files | PASS: live files=0, live bytes=0; slab deltas are noise (did not grow at 100 rounds) | `logs/leak_test.log`, `logs/leak_test_100rounds.log` |
 | kmemleak | not available (`CONFIG_DEBUG_KMEMLEAK` off): used slabinfo + counters in the module instead | `logs/leak_test.log` |
 | Oops / BUG / WARNING | 0 for the whole session | `logs/dmesg_session_all.log`, `logs/dmesg_test.log` |
-| demo.sh | 10 steps, all 7 operations, ≈ 2 min (`DELAY=6`) | `logs/demo_output.log`, `logs/dmesg_demo.log` |
+| demo.sh | 8 steps, all 7 operations (`LIMIT=1` / `DMESG=1` add the 1 MiB check and dmesg; `MANUAL=1` = Enter per command) | `logs/demo_output.log`, `logs/dmesg_demo.log` |

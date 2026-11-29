@@ -17,7 +17,7 @@ mini-project-2/
 ├── tests/
 │   ├── test_miniramfs.sh  ← TC-01..TC-07 + EDGE-1..10
 │   ├── leak_test.sh       ← memory leak test 50 rounds
-│   ├── demo.sh            ← demo for recording the clip (~2 min)
+│   ├── demo.sh            ← demo for recording the clip (7 operations)
 │   └── test_result.log
 └── docs/
     ├── assignment.pdf     ← โจทย์จากอาจารย์
@@ -50,7 +50,7 @@ dmesg | tail
 | :-- | :-- | :-- |
 | `sudo bash tests/test_miniramfs.sh` | TC-01..TC-07 + EDGE-1..10 (36 checks) | `tests/test_result.log`, `docs/screenshots/logs/dmesg_test.log` |
 | `sudo bash tests/leak_test.sh` | mount → 300 ไฟล์ → umount × 50 รอบ, เทียบ Slab/slabinfo | `docs/screenshots/logs/leak_test.log` |
-| `sudo bash tests/demo.sh` | demo ถ่ายคลิป ~2 นาที (`DELAY=1` = ซ้อมเร็ว) | `docs/screenshots/logs/demo_output.log` |
+| `sudo MANUAL=1 bash tests/demo.sh` | demo ถ่ายคลิป 7 operations (`MANUAL=1` = กด Enter ทีละคำสั่ง, `DELAY=n` = ออโต้, `LIMIT=1` / `DMESG=1` = โชว์ 1 MiB / dmesg เพิ่ม) | `docs/screenshots/logs/demo_output.log` |
 
 Screenshot ที่แต่ละคนต้องถ่าย: `docs/screenshots/CHECKLIST.md`
 
